@@ -1,10 +1,24 @@
 # VisDrone2019-DET — Small Object Detection in Aerial Imagery
 
-Controlled comparative study for **Computer Vision & Deep Learning** (UniVR, A.Y. 2025–26, Prof. V. Murino, F. Dibitonto).
+Controlled comparative study on aerial small-object detection, investigating whether detector architecture or input resolution is the primary performance bottleneck.
+
+> MSc Artificial Intelligence project — Computer Vision & Deep Learning (University of Verona, A.Y. 2025–26, Prof. V. Murino, F. Dibitonto).
 
 ## Research question
 
-> *Is performance bottleneck of small object detection on aerial imagery an architectural problem (detector design) or a pipeline problem (input resolution fed to the model)?*
+> *Is the performance bottleneck of small object detection on aerial imagery an architectural problem (detector design) or a pipeline problem (input resolution fed to the model)?*
+
+## Final ranking (mAP@0.5)
+
+| Rank | Experiment | mAP@0.5 |
+|------|-----------|:-------:|
+| 1 | **E1b** — YOLOv5s @ 1280px | **0.524** |
+| 2 | E1a — YOLOv5s @ 640px | 0.371 |
+| 3 | E3 — YOLOv5s + SAHI | 0.289 |
+| 4 | E2b — Faster R-CNN + FPN | 0.249 |
+| 5 | E2a — Faster R-CNN no FPN | 0.083 |
+
+**Key finding:** doubling input resolution (E1a → E1b) doubles AP_small (+100%). Input resolution is the primary bottleneck, not detector architecture.
 
 ## Dataset
 
@@ -62,7 +76,7 @@ modal run modal_app.py::download_results --experiment-name e1b
 | `download_results` | Pull experiment dir from `visdrone-outputs` to `results/runs/` |
 | `list_outputs` | List all experiment outputs on the volume |
 
-`VISDRONE_ENV=modal` env var switches paths + device config. Locale runs on MPS (Apple Silicon) or CUDA. Single codebase, zero manual edits between environments.
+`VISDRONE_ENV=modal` env var switches paths + device config. Local runs use MPS (Apple Silicon) or CUDA. Single codebase, zero manual edits between environments.
 
 ## Setup
 
@@ -93,7 +107,7 @@ notebooks/00_setup_environment.ipynb
 
 ## Repository structure
 
-```
+```text
 project/
 ├── data/           ← VisDrone2019-DET dataset + debug subsets
 ├── src/            ← Python modules (env, datasets, trainers, metrics, ...)
@@ -106,15 +120,3 @@ project/
 ├── environment.yml ← Conda environment spec
 └── requirements.txt← Pip deps (subset for Modal image)
 ```
-
-## Final ranking (mAP@0.5)
-
-| Rank | Experiment | mAP@0.5 |
-|------|-----------|:-------:|
-| 1 | **E1b** — YOLOv5s @ 1280px | **0.524** |
-| 2 | E1a — YOLOv5s @ 640px | 0.371 |
-| 3 | E3 — YOLOv5s + SAHI | 0.289 |
-| 4 | E2b — Faster R-CNN + FPN | 0.249 |
-| 5 | E2a — Faster R-CNN no FPN | 0.083 |
-
-**Key finding:** doubling input resolution (E1a → E1b) doubles AP_small (+100%). Resolution is the bottleneck, not architecture.
